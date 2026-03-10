@@ -315,13 +315,18 @@
         function exportToDocument() {
             const content = document.getElementById('report-content').innerText;
 
-            // First copy the text, then redirect so they can just paste it directly
+            // Encode the text and append it as a URL anchor hash (#data=...)
+            // We use the hash symbol (#) instead of a query parameter (?) because 
+            // the text is so long, it might crash the server with a "URI Too Long" error.
+            const encodedData = encodeURIComponent(content);
+            const targetUrl = `https://text2filexpress.netlify.app/#data=${encodedData}`;
+
+            // First copy the text as a backup, then redirect
             navigator.clipboard.writeText(content).then(() => {
-                alert('✅ Report content copied to your clipboard!\n\nYou will now be redirected to Text2FileXpress. Just paste (Ctrl+V) the text there to download your PDF/DOCX.');
-                window.open('https://text2filexpress.netlify.app/', '_blank');
+                alert('✅ Redirecting to Text2FileXpress...\n\n(The report has also been copied to your clipboard as a backup).');
+                window.open(targetUrl, '_blank');
             }).catch(err => {
-                // Fallback if clipboard API fails
-                window.open('https://text2filexpress.netlify.app/', '_blank');
+                window.open(targetUrl, '_blank');
             });
         }
     </script>
