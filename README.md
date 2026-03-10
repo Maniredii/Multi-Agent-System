@@ -39,7 +39,7 @@ A production-ready multi-agent system that uses **CrewAI**, **LangGraph**, and *
 - **Multi-Agent Collaboration** — Specialized AI agents (Researcher, Analyst, Reporter) work together
 - **MCP Context Sharing** — Efficient shared memory between agents reduces token usage and improves coordination
 - **CrewAI Orchestration** — Sequential task execution with role-based agent delegation
-- **Multi-LLM Support** — Works with Groq (free), Google Gemini (free), or OpenAI (paid)
+- **Multi-LLM Support** — Works with OpenRouter/Z.AI (free, best reasoning), Groq (free), Gemini (free), or OpenAI (paid)
 - **FastAPI Backend** — Production-ready REST API at `POST /analyze`
 - **Flask Web Dashboard** — Beautiful interactive UI for market analysis
 - **Modular Architecture** — Clean, extensible project structure
@@ -52,6 +52,7 @@ A production-ready multi-agent system that uses **CrewAI**, **LangGraph**, and *
 | CrewAI | Multi-agent orchestration |
 | LangGraph | Agent workflow graphs |
 | LangChain | LLM integration layer |
+| OpenRouter (Z.AI) | Advanced reasoning LLM via GLM-4.5-Air |
 | FastAPI + Uvicorn | Production API server |
 | Flask | Web dashboard UI |
 | MCP (Model Context Protocol) | Shared context between agents |
@@ -116,10 +117,11 @@ cp .env.example .env
 Edit `.env` and add **at least one** API key:
 
 ```env
-# You only need ONE of these:
-GEMINI_API_KEY=your_key_here    # Free tier available
-GROQ_API_KEY=your_key_here      # Free tier available
-OPENAI_API_KEY=your_key_here    # Paid
+# You only need ONE of these (priority: OpenRouter → Groq → Gemini → OpenAI):
+OPENROUTER_API_KEY=your_key_here  # Free tier, best reasoning (Z.AI GLM-4.5-Air)
+GROQ_API_KEY=your_key_here        # Free tier, fast (Llama-3)
+GEMINI_API_KEY=your_key_here      # Free tier (Gemini 2.0 Flash)
+OPENAI_API_KEY=your_key_here      # Paid (GPT-4o-mini)
 ```
 
 ## 📖 Usage

@@ -10,12 +10,13 @@ def main():
     load_dotenv()
 
     # Check if ANY of the supported LLM keys are present and valid
+    has_openrouter = bool(os.getenv("OPENROUTER_API_KEY"))
     has_openai = os.getenv("OPENAI_API_KEY") and os.getenv("OPENAI_API_KEY") != "your_api_key_here"
     has_gemini = bool(os.getenv("GEMINI_API_KEY"))
     has_groq = bool(os.getenv("GROQ_API_KEY"))
 
-    if not (has_openai or has_gemini or has_groq):
-        print("❌ Error: Please set either GEMINI_API_KEY, GROQ_API_KEY, or OPENAI_API_KEY in the .env file.")
+    if not (has_openrouter or has_openai or has_gemini or has_groq):
+        print("❌ Error: Please set OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or OPENAI_API_KEY in the .env file.")
         return
 
     try:
