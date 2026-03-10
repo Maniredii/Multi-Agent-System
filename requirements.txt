@@ -1,0 +1,10 @@
+crewai
+langgraph
+langchain-openai
+langchain-google-genai
+langchain-groq
+fastapi
+uvicorn
+python-dotenv
+flask
+pydantic
